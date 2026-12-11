@@ -1,4 +1,4 @@
-const CACHE='gc-travel-v06';const ASSETS=['./','./index.html','./portable.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='gc-travel-v07';const ASSETS=['./','./index.html','./portable.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS.map(path=>new Request(path,{cache:'reload'}))))));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('gc-travel-')&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));
 self.addEventListener('message',event=>{if(event.data?.type==='ACTIVATE_UPDATE')self.skipWaiting();});
